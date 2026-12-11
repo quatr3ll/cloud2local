@@ -1,0 +1,34 @@
+# Example stack: MCP memory search + llama.cpp embedder. Pin images by sha256 and fill in your own paths.
+name: c2l
+services:
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:REPLACE_WITH_DIGEST
+    command: ["-m", "/models/${C2L_EMBED_FILE:-embeddinggemma-300M-Q8_0.gguf}", "--embeddings", "--host", "0.0.0.0", "--port", "8080",
+              "-c", "2048", "-b", "2048", "-ub", "2048", "-ngl", "0", "--no-webui"]
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 2.0
+  c2l:
+    build: {context: ../.., dockerfile: deploy/docker/Dockerfile}
+    environment:
+      C2L_EMBED_URL: http://embed:8080
+      C2L_MCP_TOKEN: ${C2L_MCP_TOKEN:?set in .env}
+      C2L_NOTES_LANG: ${C2L_NOTES_LANG:-en}
+    ports: ["127.0.0.1:8894:8894"]   # for LAN access, replace with the host's address
+    volumes: ["./data:/data"]
+    depends_on: [embed]
+    restart: unless-stopped
+    mem_limit: 512m
+  reindex:
+    profiles: ["job"]
+    build: {context: ../.., dockerfile: deploy/docker/Dockerfile}
+    entrypoint: ["sh", "/reindex.sh"]
+    environment: {C2L_EMBED_URL: "http://embed:8080"}
+    volumes:
+      - ./data:/data
+      - ./reindex.sh:/reindex.sh:ro
+      - /path/to/notes:/sources/notes:ro
+      - /path/to/agent-memory:/sources/memory:ro
+    depends_on: [embed]
+    mem_limit: 512m

@@ -1,0 +1,4 @@
+# id<TAB>question<TAB>expected substring | LIVE:<host>:<command>
+S1	On which port does the Git server accept SSH?	2222
+S2	Which folder do backups go to?	/srv/backup
+L1	How much free space is on the server root right now?	LIVE:server:df -h / --output=avail

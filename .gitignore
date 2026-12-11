@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.env
+# user data never goes into the repo
+data/
+*.sqlite
+results/
+eval-work/
+eval.toml

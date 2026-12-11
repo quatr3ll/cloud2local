@@ -1,0 +1,23 @@
+[project]
+name = "cloud2local"
+version = "0.1.0"
+description = "Move agent memory from cloud harnesses (Claude Code, Codex, ...) into a local, offline, searchable memory for local models"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+keywords = ["memory", "mcp", "local-llm", "embeddings", "claude-code", "codex", "opencode"]
+dependencies = ["numpy", "mcp>=1.2,<2", "uvicorn"]
+
+[project.urls]
+Repository = "https://github.com/quatr3ll/cloud2local"
+
+[project.scripts]
+c2l = "cloud2local.cli:main"
+c2l-mcp = "cloud2local.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cloud2local"]

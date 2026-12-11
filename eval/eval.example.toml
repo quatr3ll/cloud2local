@@ -1,0 +1,31 @@
+# Copy next to your own questions (outside this repo, e.g. ~/my-c2l-eval/eval.toml) and edit.
+# Paths in [files] are relative to this file.
+
+[llm]                      # any OpenAI-compatible /v1/chat/completions with tool calling
+url = "http://127.0.0.1:8080"
+model = "local"            # name the server expects
+api_key_env = ""           # name of an env var holding the key, if the endpoint needs one
+temperature = 0.2
+effort = ""                # reasoning_effort for models that support it (e.g. "high"); empty = not sent
+max_steps = 30
+
+[files]
+questions = "questions.tsv"
+rules = "AGENTS.local.md"  # system prompt for mode `rules` (start from docs/AGENTS.local.example.md)
+out_dir = "results"
+
+[hosts]                    # what run_cmd may target: "local" or "ssh:<host from ~/.ssh/config>"
+local = "local"
+# server = "ssh:myserver"
+
+[commands]                 # full-match regexes; everything else is refused. Read-only commands only.
+allowed = [
+  'uptime',
+  'df -h( /[\w/]*)?( --output=\w+)?',
+  'free -[hm]',
+  'ss -ltn',
+  'docker ps( --filter name=[\w.\-]+)?',
+  'docker logs --tail \d+ [\w.\-]+',
+  'systemctl (--user )?(status|is-active|is-enabled) [\w@.\-]+',
+  'curl -sI https?://[\w.:/\-]+',
+]
