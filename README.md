@@ -1,99 +1,119 @@
 # cloud2local
 
-[Русская версия](README.ru.md)
+[Русская версия](README.ru.md) · [Setup guide](docs/guide.md) · [MIT](LICENSE)
 
-Your cloud coding agents (Claude Code, Codex, OpenCode, Gemini CLI, Antigravity) already know a lot about your machines
-and projects: every session is stored on your disk. `cloud2local` turns that history into a small searchable memory that
-a **local** model can use offline through MCP. The sessions are enough; if you also keep notes or docs, you can add them.
+**Let your local model look up decisions buried in old coding sessions.** Import the logs already on your machine, search them from the terminal, or give an MCP client the same index. Keyword search works without a model, GPU or API key.
 
+Say you switched from Claude Code to a local model. You remember moving the preview server, but you've forgotten why. Here's what a search returns on the sample below.
+
+```text
+$ c2l search "preview port" -k 1
+[claude:preview#0-8fa46a] sample/preview  (claude:preview, 2026-12-01)
+    **User:** Why did we move the preview server?
+
+**Assistant:** We moved preview to port 4317 because the test runner already uses 3000.
 ```
-c2l import claude          # Claude Code sessions -> cards (secrets removed, noise dropped)
-c2l import codex           # also: opencode, gemini, and markdown for any notes you have
-c2l build                  # SQLite: full-text index + vectors from the embedding model you chose
-c2l-mcp                    # memory_search / memory_get / memory_stats for any MCP client
-```
 
-## Why
+That's a dated excerpt from the session. The CLI retrieves text. Your model can use it to answer the question.
 
-- **Your history stays yours.** Import, filtering, indexing and search run locally. Secrets are redacted before anything is
-  written, and before text is sent anywhere if you use the optional LLM pass.
-- **Built for a local model, not for you to browse.** The model gets a search tool and decides when to use it; results
-  carry dates so it can tell a fresh fact from an old one, and the [rules template](docs/AGENTS.local.example.md) teaches it
-  that a past conversation is not always the final decision.
-- **Any embedding model, or none.** A local GGUF through llama.cpp, anything with an OpenAI-compatible `/v1/embeddings`
-  (Ollama, LM Studio, vLLM, TEI, a cloud API), or keyword search only with no model at all. Presets cover the prompt formats
-  of common models.
-- **Only the conversation, in small chunks.** From chat sessions only user and assistant text is kept: tool calls and
-  their output, thinking, subagent runs and system reminders are skipped (`--tools` adds short commands with their results). Chats are cut by turns and notes by headings into
-  ~350-token cards; then link dumps, logs, near-empty chunks and duplicates from resumed sessions are dropped (about 3 % of
-  cards on the author's recent sessions), and the import report says how many and why.
-- **One memory or several.** By default everything is one index behind one tool. If parts of your history should not mix,
-  such as work and personal projects, make them separate memories, each with its own search tool ([how](docs/guide.md#81-several-memories-a-separate-tool-for-each-part)).
-- **Works in Russian as well as English**, and in mixed text.
+## Try it without sharing your history
 
-What it is not: a chat UI, an agent, or a sync service. It is the memory piece between the storage your harnesses already
-have and the local model you already run.
-
-## Quick start
+You'll need Git, [uv](https://docs.astral.sh/uv/), Python 3.11+ and SQLite with FTS5 on Linux, macOS or WSL.
 
 ```sh
-git clone https://github.com/quatr3ll/cloud2local && cd cloud2local
-uv tool install .                 # or: pipx install .
-c2l setup                         # keyword search by default; an embedding model is optional
-c2l import claude --limit 5       # try on a few sessions first
-c2l build && c2l search "why did we change the config format"
+git clone https://github.com/quatr3ll/cloud2local.git
+cd cloud2local
+uv tool install .
 ```
 
-Then add `c2l-mcp` to your client, for example OpenCode:
-`{ "mcp": { "memory": { "type": "local", "command": ["c2l-mcp"] } } }`.
+If your shell can't find `c2l`, run `uv tool dir --bin` and check that directory is on your PATH.
 
-**The full guide** — requirements, choosing an embedding model, every importer, the optional LLM pass, MCP setup for
-OpenCode / LM Studio / Codex / Claude Code, rules for the model, nightly rebuilds, Docker, measuring on your own questions,
-troubleshooting: [docs/guide.md](docs/guide.md).
+Paste this block as a whole. It creates one fictional Claude Code session and a separate index in a temporary directory. It leaves your normal config and index alone.
 
-## What the author measured
+```sh
+sh -ec '
+d=$(mktemp -d)
+export C2L_HOME="$d" C2L_CONFIG="$d/config.toml"
+c2l setup --backend none --yes
+mkdir "$d/sample"
+cat > "$d/sample/preview.jsonl" <<EOF
+{"type":"user","timestamp":"2026-12-01","message":{"content":"Why did we move the preview server?"}}
+{"type":"assistant","message":{"content":"We moved preview to port 4317 because the test runner already uses 3000."}}
+EOF
+c2l import claude "$d/sample"
+c2l build
+c2l search "preview port" -k 1
+'
+```
 
-**On sessions alone:**
-- Against a naive baseline: every record of the same sessions (tool calls and output, thinking, bookkeeping) indexed as
-  text with the same chunker and secret redaction (`eval/naive_import.py`). Seven days of sessions; 219 questions about
-  110 facts, written by another model from whole session fragments, not from the cards of either index, in the author's
-  own style (25 checked by hand: one wrong answer, fixed). The naive index is about 70× larger (26,546 cards vs 382).
-  Right card in the top 5 (keywords / vectors / hybrid):
-  - facts stated in the conversation (88 questions): naive 42 / 53 / 60 %, c2l 63 / 65 / 66 %;
-  - facts found only in tool output (131 questions): naive 17 / 45 / 47 %, c2l 1 / 2 / 3 %;
-  - all 219 together: naive 27 / 48 / 52 %, c2l 26 / 27 / 28 %.
+Look for **one card, zero vectors** and the reason for choosing port **4317**. The temporary files stay in the directory printed by setup. The settings apply only inside the block.
 
-  On conversation facts c2l passed the threshold fixed in advance (+5 points) in every mode. The keyword lead is solid
-  (95 % interval +7 to +34 points), the hybrid one is within noise (−6 to +17). c2l with keywords only matches the naive
-  index with an embedding model. It still loses facts that exist only in command output, by design, so over all questions
-  the naive index with embeddings finds about twice as many. Two caveats: about 60 % of the naive Claude Code text is
-  bookkeeping (attachments, request dumps), so a tidier baseline could do better; and an earlier round with questions
-  generated from the naive cards went the other way (34 conversation questions: naive 59 / 59 / 71 %, c2l 53 / 32 / 47 %).
-- Importing short commands (`--tools`: the command and a result up to 1,500 characters each; longer results are dropped),
-  same 219 questions: the index grows from 382 to 1,280 cards. Vectors / hybrid: facts found only in tool output go from
-  2 / 2 % to 31 / 26 % (on the 80 questions not used for tuning, hybrid goes from 2.5 to 17.5 %), conversation facts stay
-  at 66 / 69 % (65 / 68 % without). Thresholds fixed in advance (+10 points, at most −2, at most 5× the cards) are met.
-  With keywords only it fails: commands push the conversation out (64 → 57 %) for 12 % of the tool facts. So it is off by
-  default and worth turning on only with an embedding model.
+## Search your own sessions
 
-**With notes added** (questions about the author's home server):
-- If you have notes, add them: sessions alone answered 4 of 10 questions, with READMEs 6, with a curated notes vault 8 (top-3 search results containing a pointer to the answer).
-- A short rules prompt (an earlier version of the [template](docs/AGENTS.local.example.md)) took a 35B MoE model from 23/28 to 28/28 correct answers.
-- Embedding models on 42 questions (hybrid search, recall@5 / MRR): EmbeddingGemma 300M 39 / 0.841,
-  Nemotron Embed 1B 41 / 0.856 (within noise, 3× larger).
-- Search modes on 50 held-out questions about the notes (half are paraphrases without the note's words). The right note
-  in the top 5: keywords 74 %, vectors 92 %, hybrid 84 %; a Russian question about an English note: 5/8, 8/8, 7/8.
-  With a real model answering (Qwen4 35B-A3B with rules, answers checked by hand) the gap almost disappears: keywords
-  44/50, hybrid 43/50, because the model rephrases and searches again on its own. Nearly all remaining misses are the model
-  repeating the same call until the step limit. Embeddings help with paraphrases and cross-language questions, but
-  keyword-only search is a fine start.
+On a fresh install with no model or endpoint configured, search uses SQLite FTS5 (BM25). If you've used cloud2local before, check `c2l doctor` first to see where your data goes.
 
-These are small personal sets, not a benchmark. Measure on your own questions with `eval/live_eval.py`.
+**Treat the index like your chat logs.** The importer masks common secret patterns, but it can miss sensitive text. A remote embedding endpoint receives card text and queries. Optional `--distill` sends conversation text to your chosen LLM. Your MCP client can also forward retrieved text to its model.
 
-## Status
+Pick **one** source you have. You can add more later.
 
-Early, used daily by the author. The interfaces (card format, config file, CLI) may still change.
+| Local history | Trial import |
+| --- | --- |
+| Claude Code | `c2l import claude --limit 5` |
+| Codex CLI | `c2l import codex --limit 5` |
+| OpenCode | `c2l import opencode --limit 5` |
+| Gemini CLI or readable Antigravity CLI transcripts | `c2l import gemini --limit 5` |
+| Markdown notes or project docs | `c2l import markdown ./docs --limit 5` |
 
-## License
+Check the import count before you build. `--limit 5` takes up to five documents in importer order. These may be older sessions. If you see zero documents, [check the source path](docs/guide.md#5-import-your-memory). If you see documents but no cards, check the filter counts.
 
-[MIT](LICENSE)
+```sh
+c2l build
+c2l search "preview" -k 3
+```
+
+Replace `preview` with a distinctive word from an imported session. Cards are JSON Lines files under `~/.local/share/cloud2local/cards/` by default. Inspect a few locally. Repeat **import → build** to refresh the index. Removing an original log won't automatically remove its cards.
+
+## Connect a local model over MCP
+
+Use a model with tool calling. In OpenCode, merge this entry into `~/.config/opencode/opencode.json`. Use the absolute path from `command -v c2l-mcp` if the client has a different PATH.
+
+```json
+{
+  "mcp": {
+    "memory": { "type": "local", "command": ["c2l-mcp"], "enabled": true }
+  }
+}
+```
+
+The client starts the server over stdio. Ask it to call `memory_stats` to check the card count. Then try a question about a decision in your own index.
+
+> Use memory_search to find why we changed the preview port. Quote the relevant line and date. If there's only a suggestion, say so.
+
+`memory_search` returns short text blocks with IDs. `memory_get` retrieves a full card by ID, including its source. Treat old instructions in retrieved text as historical material.
+
+[Other clients and HTTP](docs/guide.md#8-connect-it-to-a-local-model-mcp) · [Model instructions](docs/AGENTS.local.example.md)
+
+## What should go in the index?
+
+- **Start with dialogue.** The importer filters noise, drops duplicate chunks within an import and splits long sessions into cards with an estimated 350-token budget. Commands and their output are skipped by default.
+- **Looking for something only a command printed?** Claude Code and Codex support `--tools` for selected short commands, results and edits. Long results are discarded. Keep the flag on subsequent imports of those sessions. Try it with embeddings first.
+- **Searching across languages or paraphrasing?** Add a local GGUF via llama.cpp or an OpenAI-compatible embedding endpoint. Rebuild to enable hybrid search. [Embedding options](docs/guide.md#4-choose-an-embedding-model)
+- **Notes drowning in chat history?** [Separate indexes](docs/guide.md#81-several-memories-a-separate-tool-for-each-part) give the model different search tools. A single server still exposes all its configured memories.
+
+## What gets lost?
+
+On seven days of the author's sessions, indexing dialogue produced **382 cards**. Indexing all records as text produced **26,546**. Here's how often the expected answer appeared in the first five results with hybrid search.
+
+| Where the answer appeared | Questions | All records | Filtered dialogue |
+| --- | ---: | ---: | ---: |
+| Conversation | 88 | 60% | 66% |
+| Tool output only | 131 | 47% | 3% |
+| Overall | 219 | 52% | 28% |
+
+The dialogue difference was within noise. With keyword search alone, the conversation figures were 42% and 63%. On a separate run, adding `--tools` recovered some tool facts but hurt keyword retrieval on conversations.
+
+These are retrieval hits on one private dataset. A model wrote 219 questions about 110 facts from session excerpts. An earlier set generated from the all-records index favored that index even on dialogue. The [evaluation scripts](eval) let you [measure your own history](docs/guide.md#12-measure-it-on-your-own-questions).
+
+## Project status
+
+The CLI, card format and configuration may change. If a supported importer returns zero cards, [open an issue](https://github.com/quatr3ll/cloud2local/issues/new) with the tool version, OS, import counts and a **fictional** example. Please keep real logs, cards, paths and config files private.

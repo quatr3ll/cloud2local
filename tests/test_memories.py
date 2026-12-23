@@ -38,9 +38,30 @@ class Memories(unittest.TestCase):
             self.assertIn(command, err.getvalue())
 
     def test_import_from_a_missing_folder_says_so_and_does_not_fail(self):
-        with patch("sys.stderr", io.StringIO()) as err:
-            self.c2l("import", "claude", str(self.home / "nothing"))
+        with patch("sys.stderr", io.StringIO()) as err, patch("sys.stdout", io.StringIO()) as out, \
+                patch("sys.argv", ["c2l", "import", "claude", str(self.home / "nothing")]):
+            cli.main()
         self.assertIn("does not exist", err.getvalue())
+        self.assertIn("No sessions found", out.getvalue())
+        self.assertNotIn("Next: c2l", out.getvalue())
+
+    def test_search_hints_for_empty_index_and_zero_matches(self):
+        self.c2l("build")
+        with patch("sys.stderr", io.StringIO()) as err, patch("sys.stdout", io.StringIO()) as out, \
+                patch("sys.argv", ["c2l", "search", "port"]):
+            cli.main()
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("index is empty", err.getvalue())
+
+        cards = config.memory_home("main") / "cards"
+        cards.mkdir(parents=True, exist_ok=True)
+        (cards / "x.jsonl").write_text(card("c1", "preview server uses port 4317"))
+        self.c2l("build")
+        with patch("sys.stderr", io.StringIO()) as err, patch("sys.stdout", io.StringIO()) as out, \
+                patch("sys.argv", ["c2l", "search", "nonexistentword"]):
+            cli.main()
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("no matches", err.getvalue())
 
     def test_each_memory_has_its_own_index_and_tool(self):
         for name, text in (("main", "the port is 8080"), ("sessions", "ran a scan of the port range")):

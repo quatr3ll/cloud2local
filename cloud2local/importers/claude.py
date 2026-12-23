@@ -14,7 +14,8 @@ def _text(content) -> str:
 
 
 def iter_documents(path: Path, since: float = 0.0, tools: bool = False):
-    for f in sorted(path.rglob("*.jsonl")):
+    files = [path] if path.is_file() else sorted(path.rglob("*.jsonl"))
+    for f in files:
         if f.stat().st_mtime < since:
             continue
         turns, date, title = [], "", ""

@@ -45,8 +45,13 @@ def cmd_import(a) -> None:
         else:
             n, s = ingest.write_document(d, a.chunk_tokens, stats, seen, no_filter=a.no_filter)
         docs += 1; cards += n; secrets += s
-    print(f"{docs} documents -> {cards} cards in {config.CARDS_DIR} ({secrets} secrets redacted). Next: c2l "
-          + ("" if a.memory == "main" else f"--memory {a.memory} ") + "build")
+    mem_flag = "" if a.memory == "main" else f"--memory {a.memory} "
+    if docs == 0:
+        print(f"0 documents -> 0 cards in {config.CARDS_DIR}. No sessions found; check the source path or --since-days.")
+    elif cards == 0:
+        print(f"{docs} documents -> 0 cards in {config.CARDS_DIR} ({secrets} secrets redacted). All chunks were filtered out.")
+    else:
+        print(f"{docs} documents -> {cards} cards in {config.CARDS_DIR} ({secrets} secrets redacted). Next: c2l {mem_flag}build")
     if a.no_filter:
         stats.update(dict.fromkeys(("duplicate", "link-list", "log-or-table", "merged", "too-little-text"), 0))
     if stats:
@@ -92,9 +97,9 @@ def main() -> None:
     sub.add_parser("presets", help="show model-specific prompt prefixes")
     sub.add_parser("doctor", help="inspect settings, the embedding endpoint and the index")
     s = sub.add_parser("search", help="search the index from the command line")
-    s.add_argument("query"); s.add_argument("-k", type=int, help="cards to print (default: the memory's `results` setting, or 5)")
+    s.add_argument("query"); s.add_argument("-k", type=_positive, help="cards to print (default: the memory's `results` setting, or 5)")
     s.add_argument("--mode", choices=("hybrid", "dense", "bm25"), default="hybrid")
-    s.add_argument("--chars", type=int, default=300, help="characters of card text to print")
+    s.add_argument("--chars", type=_positive, default=300, help="characters of card text to print")
     a = ap.parse_args()
     try:
         if a.memory != "main":
@@ -130,7 +135,14 @@ def main() -> None:
         if not config.DB.exists():
             raise RuntimeError("no index yet; run c2l " + ("" if a.memory == "main" else f"--memory {a.memory} ") + "build")
         ix = Index()
-        for cid in ix.search(a.query, a.k or config.RESULTS.get(a.memory, config.RESULTS_DEFAULT), mode=a.mode):
+        hits = ix.search(a.query, a.k or config.RESULTS.get(a.memory, config.RESULTS_DEFAULT), mode=a.mode)
+        if not hits:
+            mem_flag = "" if a.memory == "main" else f"--memory {a.memory} "
+            if not ix.status:
+                print(f"c2l: index is empty; import a source and run c2l {mem_flag}build", file=sys.stderr)
+            else:
+                print("c2l: no matches; try a distinctive word from an imported card", file=sys.stderr)
+        for cid in hits:
             c = ix.card(cid)
             print(f"[{c['id']}] {c['title']}  ({c['source']}, {c['date']})\n    {c['text'][:a.chars]}\n")
     except EOFError:

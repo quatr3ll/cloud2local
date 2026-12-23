@@ -1,15 +1,17 @@
 [project]
 name = "cloud2local"
 version = "0.1.0"
-description = "Move agent memory from cloud harnesses (Claude Code, Codex, ...) into a local, offline, searchable memory for local models"
+description = "Search past coding agent sessions locally from the CLI or an MCP client"
 requires-python = ">=3.11"
 license = "MIT"
 readme = "README.md"
 keywords = ["memory", "mcp", "local-llm", "embeddings", "claude-code", "codex", "opencode"]
-dependencies = ["numpy", "mcp>=1.2,<2", "uvicorn"]
+dependencies = ["numpy", "mcp>=1.30.0,<2", "uvicorn"]
 
 [project.urls]
 Repository = "https://github.com/quatr3ll/cloud2local"
+Documentation = "https://github.com/quatr3ll/cloud2local/blob/main/docs/guide.md"
+Issues = "https://github.com/quatr3ll/cloud2local/issues"
 
 [project.scripts]
 c2l = "cloud2local.cli:main"

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cloud2local.importers import codex, gemini, opencode
+from cloud2local.importers import claude, codex, gemini, opencode
 
 
 class Importers(unittest.TestCase):
@@ -143,3 +143,14 @@ class Importers(unittest.TestCase):
         docs = list(gemini.iter_documents(self.root))
         self.assert_chat(docs, "gemini:a1", "**User:** What's the forecast?\n\n**Assistant:** Cloudy.")
         self.assertIn("antigravity", docs[0].tags)
+
+    def test_claude_single_file_and_dir(self):
+        file = self.root / "proj/preview.jsonl"
+        self.write_jsonl(file, [
+            {"type": "user", "timestamp": "2026-12-01T10:00:00Z", "message": {"content": "Why did we move the preview server?"}},
+            {"type": "assistant", "message": {"content": "We moved preview to port 4317."}},
+        ])
+        expected = "**User:** Why did we move the preview server?\n\n**Assistant:** We moved preview to port 4317."
+        self.assert_chat(list(claude.iter_documents(file)), "claude:preview", expected)
+        self.assert_chat(list(claude.iter_documents(file.parent)), "claude:preview", expected)
+        self.assertEqual(list(claude.iter_documents(file, file.stat().st_mtime + 1)), [])
