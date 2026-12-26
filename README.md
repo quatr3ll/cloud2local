@@ -1,4 +1,4 @@
-# cloud2local
+![cloud2local](docs/images/header.svg)
 
 [Русская версия](README.ru.md) · [Setup guide](docs/guide.md) · [MIT](LICENSE)
 
@@ -85,7 +85,12 @@ The client starts the server over stdio. Ask it to call `memory_stats` to check 
 
 ## What gets lost?
 
-On seven days of the author's sessions, indexing dialogue produced **382 cards**. Indexing all records as text produced **26,546**. Here's how often the expected answer appeared in the first five results with hybrid search.
+On seven days of the author's sessions, indexing dialogue produced **382 cards**. Indexing all records as text produced **26,546**. Here's how often the expected answer appeared in the first five results using keyword (BM25), vector (dense) and hybrid search.
+
+![Top-five retrieval rates for all records and dialogue across three search modes](docs/images/retrieval.en.svg)
+
+<details>
+<summary>Hybrid search results as a table</summary>
 
 | Where the answer appeared | Questions | All records | Filtered dialogue |
 | --- | ---: | ---: | ---: |
@@ -93,9 +98,25 @@ On seven days of the author's sessions, indexing dialogue produced **382 cards**
 | Tool output only | 131 | 47% | 3% |
 | Overall | 219 | 52% | 28% |
 
-The dialogue difference was within noise. With keyword search alone, the conversation figures were 42% and 63%. On a separate run, adding `--tools` recovered some tool facts but hurt keyword retrieval on conversations.
+</details>
+
+The hybrid search difference on dialogue was within noise. With keyword search alone, the conversation figures were 42% and 63%.
 
 These are retrieval hits on one private dataset. A model wrote 219 questions about 110 facts from session excerpts. An earlier set generated from the all-records index favored that index even on dialogue. The [evaluation scripts](eval) let you [measure your own history](docs/guide.md#12-measure-it-on-your-own-questions).
+
+### When do tools and embeddings help?
+
+In a separate run on the same 219 questions, `--tools` raised hybrid retrieval for tool-only facts from 2% to 26%. Keyword retrieval on conversations fell from 64% to 57%. The baseline varied slightly between runs.
+
+![Effect of --tools on session retrieval and search modes on 50 questions about notes](docs/images/tools.en.svg)
+
+The lower panels show a different test. On 50 questions about notes, vector search found the right note more often than keyword search. When Qwen4 could rephrase a query and try again, it answered 44 questions correctly with keyword search and 43 with hybrid search.
+
+### What helped on a home server?
+
+Adding curated notes doubled the number of questions with a useful lead in the first three results, from 4 to 8 out of 10. In a separate test, a 35B mixture-of-experts model answered 23 of 28 questions correctly. With an earlier version of the [search instructions](docs/AGENTS.local.example.md), it answered all 28.
+
+![Useful leads as sources were added, and correct model answers before and after adding search instructions](docs/images/notes.en.svg)
 
 ## Project status
 

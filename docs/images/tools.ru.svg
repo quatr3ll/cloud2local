@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="806" viewBox="0 0 900 806" font-family="DejaVu Sans, sans-serif">
+<title>Импорт команд и поиск по заметкам</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="450" y="35" font-size="24" fill="#202C39" text-anchor="middle">Как изменился Hit@5 с флагом --tools на 219 вопросах</text>
+<rect x="174" y="63" width="20" height="14" fill="#A7B1BF"/>
+<text x="203" y="77" font-size="18" fill="#202C39" text-anchor="start">Без --tools (382 карточки)</text>
+<rect x="472" y="63" width="20" height="14" fill="#37658F"/>
+<text x="501" y="77" font-size="18" fill="#202C39" text-anchor="start">С --tools (1280 карточек)</text>
+<rect x="66" y="343" width="818" height="1" fill="#A7B1BF"/>
+<text x="56" y="349" font-size="16" fill="#475767" text-anchor="end">0%</text>
+<rect x="66" y="285" width="818" height="1" fill="#DEE3E9"/>
+<text x="56" y="291" font-size="16" fill="#475767" text-anchor="end">20%</text>
+<rect x="66" y="227" width="818" height="1" fill="#DEE3E9"/>
+<text x="56" y="233" font-size="16" fill="#475767" text-anchor="end">40%</text>
+<rect x="66" y="169" width="818" height="1" fill="#DEE3E9"/>
+<text x="56" y="175" font-size="16" fill="#475767" text-anchor="end">60%</text>
+<rect x="66" y="111" width="818" height="1" fill="#DEE3E9"/>
+<text x="56" y="117" font-size="16" fill="#475767" text-anchor="end">80%</text>
+<rect x="99" y="337.2" width="45" height="5.8" fill="#A7B1BF"/>
+<rect x="113.5" y="314.2" width="16" height="20" fill="#FFFFFF"/>
+<text x="121.5" y="330.2" font-size="18" fill="#202C39" text-anchor="middle">2</text>
+<rect x="148" y="253.1" width="45" height="89.9" fill="#37658F"/>
+<rect x="156.5" y="230.1" width="28" height="20" fill="#FFFFFF"/>
+<text x="170.5" y="246.1" font-size="18" fill="#202C39" text-anchor="middle">31</text>
+<text x="146" y="369" font-size="17" fill="#202C39" text-anchor="middle">Векторы</text>
+<rect x="254" y="337.2" width="45" height="5.8" fill="#A7B1BF"/>
+<rect x="268.5" y="314.2" width="16" height="20" fill="#FFFFFF"/>
+<text x="276.5" y="330.2" font-size="18" fill="#202C39" text-anchor="middle">2</text>
+<rect x="303" y="267.6" width="45" height="75.4" fill="#37658F"/>
+<rect x="311.5" y="244.6" width="28" height="20" fill="#FFFFFF"/>
+<text x="325.5" y="260.6" font-size="18" fill="#202C39" text-anchor="middle">26</text>
+<text x="301" y="369" font-size="17" fill="#202C39" text-anchor="middle">Гибрид</text>
+<rect x="449" y="154.5" width="45" height="188.5" fill="#A7B1BF"/>
+<rect x="457.5" y="131.5" width="28" height="20" fill="#FFFFFF"/>
+<text x="471.5" y="147.5" font-size="18" fill="#202C39" text-anchor="middle">65</text>
+<rect x="498" y="151.6" width="45" height="191.4" fill="#37658F"/>
+<rect x="506.5" y="128.6" width="28" height="20" fill="#FFFFFF"/>
+<text x="520.5" y="144.6" font-size="18" fill="#202C39" text-anchor="middle">66</text>
+<text x="496" y="369" font-size="17" fill="#202C39" text-anchor="middle">Векторы</text>
+<rect x="604" y="145.8" width="45" height="197.2" fill="#A7B1BF"/>
+<rect x="612.5" y="122.8" width="28" height="20" fill="#FFFFFF"/>
+<text x="626.5" y="138.8" font-size="18" fill="#202C39" text-anchor="middle">68</text>
+<rect x="653" y="142.9" width="45" height="200.1" fill="#37658F"/>
+<rect x="661.5" y="119.9" width="28" height="20" fill="#FFFFFF"/>
+<text x="675.5" y="135.9" font-size="18" fill="#202C39" text-anchor="middle">69</text>
+<text x="651" y="369" font-size="17" fill="#202C39" text-anchor="middle">Гибрид</text>
+<rect x="759" y="157.4" width="45" height="185.6" fill="#A7B1BF"/>
+<rect x="767.5" y="134.4" width="28" height="20" fill="#FFFFFF"/>
+<text x="781.5" y="150.4" font-size="18" fill="#202C39" text-anchor="middle">64</text>
+<rect x="808" y="177.7" width="45" height="165.3" fill="#37658F"/>
+<rect x="816.5" y="154.7" width="28" height="20" fill="#FFFFFF"/>
+<text x="830.5" y="170.7" font-size="18" fill="#202C39" text-anchor="middle">57</text>
+<text x="806" y="369" font-size="17" fill="#202C39" text-anchor="middle">Слова</text>
+<text x="224" y="405" font-size="19" fill="#202C39" text-anchor="middle">Только в выводе команд</text>
+<text x="651" y="405" font-size="19" fill="#202C39" text-anchor="middle">В разговоре</text>
+<text x="450" y="469" font-size="24" fill="#202C39" text-anchor="middle">50 отложенных вопросов по заметкам</text>
+<text x="261" y="506" font-size="19" fill="#202C39" text-anchor="middle">Нужная заметка в топ-5</text>
+<text x="691" y="506" font-size="19" fill="#202C39" text-anchor="middle">Верные ответы Qwen4 с правилами</text>
+<rect x="74" y="748" width="374" height="1" fill="#A7B1BF"/>
+<text x="64" y="754" font-size="16" fill="#475767" text-anchor="end">0%</text>
+<rect x="74" y="707.2" width="374" height="1" fill="#DEE3E9"/>
+<text x="64" y="713.2" font-size="16" fill="#475767" text-anchor="end">20%</text>
+<rect x="74" y="666.4" width="374" height="1" fill="#DEE3E9"/>
+<text x="64" y="672.4" font-size="16" fill="#475767" text-anchor="end">40%</text>
+<rect x="74" y="625.6" width="374" height="1" fill="#DEE3E9"/>
+<text x="64" y="631.6" font-size="16" fill="#475767" text-anchor="end">60%</text>
+<rect x="74" y="584.8" width="374" height="1" fill="#DEE3E9"/>
+<text x="64" y="590.8" font-size="16" fill="#475767" text-anchor="end">80%</text>
+<rect x="74" y="544" width="374" height="1" fill="#DEE3E9"/>
+<text x="64" y="550" font-size="16" fill="#475767" text-anchor="end">100%</text>
+<rect x="105" y="597.04" width="64" height="150.96" fill="#37658F"/>
+<rect x="123" y="574.04" width="28" height="20" fill="#FFFFFF"/>
+<text x="137" y="590.04" font-size="18" fill="#202C39" text-anchor="middle">74</text>
+<text x="137" y="774" font-size="17" fill="#202C39" text-anchor="middle">Слова</text>
+<rect x="229" y="576.64" width="64" height="171.36" fill="#37658F"/>
+<rect x="247" y="553.64" width="28" height="20" fill="#FFFFFF"/>
+<text x="261" y="569.64" font-size="18" fill="#202C39" text-anchor="middle">84</text>
+<text x="261" y="774" font-size="17" fill="#202C39" text-anchor="middle">Гибрид</text>
+<rect x="353" y="560.32" width="64" height="187.68" fill="#37658F"/>
+<rect x="371" y="537.32" width="28" height="20" fill="#FFFFFF"/>
+<text x="385" y="553.32" font-size="18" fill="#202C39" text-anchor="middle">92</text>
+<text x="385" y="774" font-size="17" fill="#202C39" text-anchor="middle">Векторы</text>
+<rect x="516" y="748" width="354" height="1" fill="#A7B1BF"/>
+<text x="506" y="754" font-size="16" fill="#475767" text-anchor="end">0</text>
+<rect x="516" y="707.2" width="354" height="1" fill="#DEE3E9"/>
+<text x="506" y="713.2" font-size="16" fill="#475767" text-anchor="end">10</text>
+<rect x="516" y="666.4" width="354" height="1" fill="#DEE3E9"/>
+<text x="506" y="672.4" font-size="16" fill="#475767" text-anchor="end">20</text>
+<rect x="516" y="625.6" width="354" height="1" fill="#DEE3E9"/>
+<text x="506" y="631.6" font-size="16" fill="#475767" text-anchor="end">30</text>
+<rect x="516" y="584.8" width="354" height="1" fill="#DEE3E9"/>
+<text x="506" y="590.8" font-size="16" fill="#475767" text-anchor="end">40</text>
+<rect x="516" y="544" width="354" height="1" fill="#DEE3E9"/>
+<text x="506" y="550" font-size="16" fill="#475767" text-anchor="end">50</text>
+<rect x="572.5" y="568.48" width="75" height="179.52" fill="#37658F"/>
+<rect x="578" y="545.48" width="64" height="20" fill="#FFFFFF"/>
+<text x="610" y="561.48" font-size="18" fill="#202C39" text-anchor="middle">44/50</text>
+<text x="610" y="774" font-size="17" fill="#202C39" text-anchor="middle">Слова</text>
+<rect x="738.5" y="572.56" width="75" height="175.44" fill="#37658F"/>
+<rect x="744" y="549.56" width="64" height="20" fill="#FFFFFF"/>
+<text x="776" y="565.56" font-size="18" fill="#202C39" text-anchor="middle">43/50</text>
+<text x="776" y="774" font-size="17" fill="#202C39" text-anchor="middle">Гибрид</text>
+</svg>
