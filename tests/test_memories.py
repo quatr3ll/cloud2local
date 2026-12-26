@@ -108,7 +108,7 @@ class Memories(unittest.TestCase):
         self.assertEqual(config.read_results({"memory": {"a": {"results": 9}, "b": {}}}), {"a": 9, "b": 5})
 
     def test_unknown_memory(self):
-        with self.assertRaises(SystemExit), patch("sys.stderr", open(os.devnull, "w")):
+        with self.assertRaises(SystemExit), patch("sys.stderr", io.StringIO()):
             self.c2l("--memory", "nope", "build")
 
     def test_bad_config(self):

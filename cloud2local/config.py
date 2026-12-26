@@ -6,11 +6,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .notes_vocab import VOCAB
-from .presets import PRESETS
+from .presets import BACKENDS, PRESETS
 
 DEFAULT_MODEL = "~/models/embeddinggemma/embeddinggemma-300M-Q8_0.gguf"
 RESULTS_DEFAULT, RESULTS_MAX = 5, 30   # cards per search: the default, and the most a [memory.<name>] may ask for
-BACKENDS = ("llama", "openai", "none")
 
 
 def config_path() -> Path:

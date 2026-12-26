@@ -24,29 +24,12 @@ You'll need Git, [uv](https://docs.astral.sh/uv/), Python 3.11+ and SQLite with 
 git clone https://github.com/quatr3ll/cloud2local.git
 cd cloud2local
 uv tool install .
+c2l demo
 ```
 
 If your shell can't find `c2l`, run `uv tool dir --bin` and check that directory is on your PATH.
 
-Paste this block as a whole. It creates one fictional Claude Code session and a separate index in a temporary directory. It leaves your normal config and index alone.
-
-```sh
-sh -ec '
-d=$(mktemp -d)
-export C2L_HOME="$d" C2L_CONFIG="$d/config.toml"
-c2l setup --backend none --yes
-mkdir "$d/sample"
-cat > "$d/sample/preview.jsonl" <<EOF
-{"type":"user","timestamp":"2026-12-01","message":{"content":"Why did we move the preview server?"}}
-{"type":"assistant","message":{"content":"We moved preview to port 4317 because the test runner already uses 3000."}}
-EOF
-c2l import claude "$d/sample"
-c2l build
-c2l search "preview port" -k 1
-'
-```
-
-Look for **one card, zero vectors** and the reason for choosing port **4317**. The temporary files stay in the directory printed by setup. The settings apply only inside the block.
+The demo imports a fictional Claude Code session, builds a temporary SQLite index and searches for `preview port`. Look for **one card, zero vectors** and the reason for choosing port **4317**. It ignores your cloud2local settings and removes the temporary directory on exit. [See the sample and commands](cloud2local/demo.py).
 
 ## Search your own sessions
 

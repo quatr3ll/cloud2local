@@ -1,0 +1,20 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -s tests
+      - name: Check the installed CLI outside the checkout
+        run: |
+          uv tool install .
+          cd "$RUNNER_TEMP"
+          "$(uv tool dir --bin)/c2l" demo | grep -F '4317 because the test runner already uses 3000'

@@ -1,6 +1,6 @@
 import argparse, importlib, os, sys, time
 from pathlib import Path
-from . import config, ingest
+from .presets import BACKENDS, PRESETS
 from .redact import redact
 
 DEFAULT_PATHS = {
@@ -19,6 +19,8 @@ def _positive(value: str) -> int:
 
 
 def cmd_import(a) -> None:
+    from . import config, ingest
+
     mod = importlib.import_module(f"cloud2local.importers.{a.harness}")
     path = Path(os.path.expanduser(a.path or DEFAULT_PATHS[a.harness]))
     if not path.exists():  # not an error: a timer may import several harnesses, one of them not installed
@@ -63,11 +65,12 @@ def main() -> None:
     ap.add_argument("--memory", default="main", metavar="NAME",
                     help="which memory to import into, build or search (defined as [memory.NAME] in the config)")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("demo", help="import and search a fictional session in a temporary offline index")
     i = sub.add_parser("import", help="export a harness's storage into cards")
     i.add_argument("harness", choices=DEFAULT_PATHS)
     i.add_argument("path", nargs="?", help="source dir/file (default depends on harness)")
     i.add_argument("--since-days", type=float, default=0, help="only sources updated in the last N days")
-    i.add_argument("--chunk-tokens", type=_positive, metavar="N", default=None, help=f"chunk budget (default {config.CHUNK_TOKENS})")
+    i.add_argument("--chunk-tokens", type=_positive, metavar="N", default=None, help="chunk budget (default from config, otherwise 350)")
     pipeline = i.add_mutually_exclusive_group()
     pipeline.add_argument("--no-filter", action="store_true", help="keep every chunk after secret redaction")
     pipeline.add_argument("--distill", action="store_true", help="LLM pass: write short memory cards instead of raw chunks "
@@ -88,8 +91,8 @@ def main() -> None:
     build = sub.add_parser("build", help="build the index")
     build.add_argument("--reembed", action="store_true", help="recompute every embedding")
     setup = sub.add_parser("setup", help="configure and test embeddings")
-    setup.add_argument("--backend", choices=config.BACKENDS)
-    setup.add_argument("--preset", choices=config.PRESETS)
+    setup.add_argument("--backend", choices=BACKENDS)
+    setup.add_argument("--preset", choices=PRESETS)
     for flag in ("model", "url", "api-key-env", "doc-prefix", "query-prefix"):
         setup.add_argument("--" + flag)
     setup.add_argument("--yes", action="store_true", help="use flags and defaults without prompting")
@@ -101,7 +104,14 @@ def main() -> None:
     s.add_argument("--mode", choices=("hybrid", "dense", "bm25"), default="hybrid")
     s.add_argument("--chars", type=_positive, default=300, help="characters of card text to print")
     a = ap.parse_args()
+    if a.cmd == "demo":
+        from .demo import run
+        if a.memory != "main":
+            ap.error("demo uses its own temporary memory")
+        return run()
+
     try:
+        from . import config
         if a.memory != "main":
             config.use_memory(a.memory)
     except ValueError as e:

@@ -1,5 +1,7 @@
 """Document and query prefixes, with model-card references."""
 
+BACKENDS = ("llama", "openai", "none")
+
 # name: (document prefix, query prefix, model-card note)
 PRESETS = {
     "embeddinggemma": (
