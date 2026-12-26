@@ -1,44 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="244" viewBox="0 0 1200 244">
   <title>cloud2local</title>
-  <defs>
-    <linearGradient id="bg" x2="1" y2=".3">
-      <stop stop-color="#101c31"/><stop offset="1" stop-color="#153451"/>
-    </linearGradient>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="1" fill="#87b7e0" opacity=".23"/>
-    </pattern>
-    <linearGradient id="wire">
-      <stop stop-color="#7398fa"/><stop offset="1" stop-color="#59efd0"/>
-    </linearGradient>
-    <g id="message">
-      <path d="M0 9Q0 0 9 0H101Q110 0 110 9V35Q110 44 101 44H22L8 55V44Q0 44 0 35Z" fill="#223e65" stroke="#96baff" stroke-width="2"/>
-      <path d="M16 16H91M16 28H64" stroke="#a8c8ff" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </defs>
-  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
-  <text x="62" y="157" font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="80" letter-spacing="-4" fill="#f4f8ff">cloud<tspan fill="#62efd0">2</tspan>local</text>
-  <g fill="none" stroke="url(#wire)" stroke-width="3">
-    <path d="M730 54H775C845 54 818 130 895 130H976"/>
-    <path d="M730 206H775C845 206 818 130 895 130H976"/>
-  </g>
-  <path d="M776 130H976" stroke="#69ceeb" stroke-width="3"/>
-  <use href="#message" x="620" y="32"/>
-  <use href="#message" x="666" y="108"/>
-  <use href="#message" x="620" y="184"/>
-  <g fill="#62efd0">
-    <circle cx="895" cy="130" r="7"/><circle cx="935" cy="130" r="4"/>
-    <path d="M970 121L984 130L970 139Z"/>
-  </g>
-  <g fill="#174957" stroke="#68efd3" stroke-width="3">
-    <path d="M990 80V180a64 21 0 0 0 128 0V80Z"/>
-    <path d="M990 113a64 21 0 0 0 128 0M990 146a64 21 0 0 0 128 0"/>
-    <ellipse cx="1054" cy="80" rx="64" ry="21" fill="#23756f"/>
-  </g>
-  <g stroke-linecap="round" fill="#112942">
-    <path d="M1116 184l32 32" stroke="#112942" stroke-width="17"/>
-    <path d="M1116 184l32 32" stroke="#f4f8ff" stroke-width="9"/>
-    <circle cx="1099" cy="167" r="34"/>
-    <circle cx="1099" cy="167" r="27" stroke="#f4f8ff" stroke-width="6"/>
+  <rect width="1200" height="244" fill="#f6f4ed"/>
+  <defs><circle id="dot" cx=".5" cy=".5" r=".425"/></defs>
+  <g transform="translate(80 66) scale(16)" fill="#20282c">
+    <g><use href="#dot" x="1" y="2"/><use href="#dot" x="2" y="2"/><use href="#dot" x="3" y="2"/><use href="#dot" x="4" y="2"/><use href="#dot" x="0" y="3"/><use href="#dot" x="1" y="3"/><use href="#dot" x="0" y="4"/><use href="#dot" x="1" y="4"/><use href="#dot" x="0" y="5"/><use href="#dot" x="1" y="5"/><use href="#dot" x="1" y="6"/><use href="#dot" x="2" y="6"/><use href="#dot" x="3" y="6"/><use href="#dot" x="4" y="6"/></g>
+    <g><use href="#dot" x="6" y="0"/><use href="#dot" x="7" y="0"/><use href="#dot" x="8" y="0"/><use href="#dot" x="7" y="1"/><use href="#dot" x="8" y="1"/><use href="#dot" x="7" y="2"/><use href="#dot" x="8" y="2"/><use href="#dot" x="7" y="3"/><use href="#dot" x="8" y="3"/><use href="#dot" x="7" y="4"/><use href="#dot" x="8" y="4"/><use href="#dot" x="7" y="5"/><use href="#dot" x="8" y="5"/><use href="#dot" x="8" y="6"/><use href="#dot" x="9" y="6"/><use href="#dot" x="10" y="6"/></g>
+    <g><use href="#dot" x="13" y="2"/><use href="#dot" x="14" y="2"/><use href="#dot" x="15" y="2"/><use href="#dot" x="12" y="3"/><use href="#dot" x="13" y="3"/><use href="#dot" x="15" y="3"/><use href="#dot" x="16" y="3"/><use href="#dot" x="12" y="4"/><use href="#dot" x="13" y="4"/><use href="#dot" x="15" y="4"/><use href="#dot" x="16" y="4"/><use href="#dot" x="12" y="5"/><use href="#dot" x="13" y="5"/><use href="#dot" x="15" y="5"/><use href="#dot" x="16" y="5"/><use href="#dot" x="13" y="6"/><use href="#dot" x="14" y="6"/><use href="#dot" x="15" y="6"/></g>
+    <g><use href="#dot" x="18" y="2"/><use href="#dot" x="19" y="2"/><use href="#dot" x="21" y="2"/><use href="#dot" x="22" y="2"/><use href="#dot" x="18" y="3"/><use href="#dot" x="19" y="3"/><use href="#dot" x="21" y="3"/><use href="#dot" x="22" y="3"/><use href="#dot" x="18" y="4"/><use href="#dot" x="19" y="4"/><use href="#dot" x="21" y="4"/><use href="#dot" x="22" y="4"/><use href="#dot" x="18" y="5"/><use href="#dot" x="19" y="5"/><use href="#dot" x="21" y="5"/><use href="#dot" x="22" y="5"/><use href="#dot" x="19" y="6"/><use href="#dot" x="20" y="6"/><use href="#dot" x="21" y="6"/><use href="#dot" x="22" y="6"/></g>
+    <g><use href="#dot" x="27" y="0"/><use href="#dot" x="28" y="0"/><use href="#dot" x="27" y="1"/><use href="#dot" x="28" y="1"/><use href="#dot" x="25" y="2"/><use href="#dot" x="26" y="2"/><use href="#dot" x="27" y="2"/><use href="#dot" x="28" y="2"/><use href="#dot" x="24" y="3"/><use href="#dot" x="25" y="3"/><use href="#dot" x="27" y="3"/><use href="#dot" x="28" y="3"/><use href="#dot" x="24" y="4"/><use href="#dot" x="25" y="4"/><use href="#dot" x="27" y="4"/><use href="#dot" x="28" y="4"/><use href="#dot" x="24" y="5"/><use href="#dot" x="25" y="5"/><use href="#dot" x="27" y="5"/><use href="#dot" x="28" y="5"/><use href="#dot" x="25" y="6"/><use href="#dot" x="26" y="6"/><use href="#dot" x="27" y="6"/><use href="#dot" x="28" y="6"/></g>
+    <path shape-rendering="crispEdges" fill="#d74620" d="M31 0h3v1h-3Z M30 1h2v1h-2Z M33 1h2v1h-2Z M33 2h2v1h-2Z M32 3h2v1h-2Z M31 4h2v1h-2Z M30 5h2v1h-2Z M30 6h5v1h-5Z"/>
+    <path shape-rendering="crispEdges" d="M36 0h3v1h-3Z M37 1h2v1h-2Z M37 2h2v1h-2Z M37 3h2v1h-2Z M37 4h2v1h-2Z M37 5h2v1h-2Z M38 6h3v1h-3Z"/>
+    <path shape-rendering="crispEdges" d="M43 2h3v1h-3Z M42 3h2v1h-2Z M45 3h2v1h-2Z M42 4h2v1h-2Z M45 4h2v1h-2Z M42 5h2v1h-2Z M45 5h2v1h-2Z M43 6h3v1h-3Z"/>
+    <path shape-rendering="crispEdges" d="M49 2h4v1h-4Z M48 3h2v1h-2Z M48 4h2v1h-2Z M48 5h2v1h-2Z M49 6h4v1h-4Z"/>
+    <path shape-rendering="crispEdges" d="M55 2h3v1h-3Z M57 3h2v1h-2Z M55 4h4v1h-4Z M54 5h2v1h-2Z M57 5h2v1h-2Z M55 6h4v1h-4Z"/>
+    <path shape-rendering="crispEdges" d="M60 0h3v1h-3Z M61 1h2v1h-2Z M61 2h2v1h-2Z M61 3h2v1h-2Z M61 4h2v1h-2Z M61 5h2v1h-2Z M62 6h3v1h-3Z"/>
   </g>
 </svg>
